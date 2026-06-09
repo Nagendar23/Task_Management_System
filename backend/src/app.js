@@ -7,7 +7,7 @@ import morgan from 'morgan'
 
 import router from './routes/authRoutes.js';
 import taskRoutes from './routes/taskRoutes.js';
-
+import adminRoutes from './routes/adminRoutes.js';
 
 const app = express();
 
@@ -25,11 +25,12 @@ app.use(limiter);
 
 app.use('/api/v1/auth',router);
 
-app.use('/api/v1/tasks',taskRoutes)
+app.use('/api/v1/tasks',taskRoutes);
 
+app.use("/api/v1/admin", adminRoutes);
 
-app.get('/',(req,res)=>{
-    res.status(200).json({message:"API running"})
-})
+// app.get('/',(req,res)=>{
+//     res.status(200).json({message:"API running"})
+// })
 
 export default app;
