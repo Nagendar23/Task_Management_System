@@ -6,6 +6,7 @@ export const getAllUsers = async(req,res)=>{
         const users = await User.find().select("-password");
         console.log('list of all users: ',users)
         return res.status(200).json({
+            success: true,
             count:users.length,
             users,
         })
@@ -22,6 +23,7 @@ export const getAllTasks= async(req,res)=>{
         .populate("createdBy", "name email");
         console.log('all tasks list: ',tasks)
         return res.status(200).json({
+            success: true,
             count:tasks.length,
             tasks,
         })

@@ -30,6 +30,7 @@ export const registerUser = async(req,res)=>{
      console.log(`User registered successfully, id: ${user._id}, name:${user.name}, email:${user.email}, role:${user.role} `)
      console.log('token: ',token)
      return res.status(200).json({
+        success: true,
         message:"User registered successfully",
         token,
         user:{
@@ -71,6 +72,7 @@ export const loginUser = async(req,res)=>{
         console.log(`login successful, id:${user._id},name:${user.name}, role:${user.role}` );
         console.log('token: ',token)
         return res.status(200).json({
+            success: true,
             message:"Login successful",
             token,
             user:{

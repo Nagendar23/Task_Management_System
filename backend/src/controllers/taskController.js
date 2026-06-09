@@ -12,6 +12,7 @@ export const createTask = async(req,res)=>{
         })
         console.log("Task created successfully, ",task)
         return res.status(200).json({
+            success: true,
             message:"task created successfully",
             task
         })
@@ -27,6 +28,7 @@ export const getTasks = async(req,res)=>{
         const tasks = await Task.find({createdBy:req.user._id }).sort({createdAt:-1});
         console.log(tasks);
         return res.status(200).json({
+            success: true,
             count:tasks.length,
             tasks,
         })
@@ -51,7 +53,10 @@ export const getTaskById = async(req,res)=>{
             return res.status(403).json({message:"Access Denied"})
         }
         console.log(task)
-        return res.status(200).json({task})
+        return res.status(200).json({
+            success: true,
+            task
+        })
     }catch(err){
         console.log('Some error while fetching the task',err.message);
         return res.status(500).json({message:err.message})
@@ -81,6 +86,7 @@ export const updateTask = async(req,res)=>{
         )
         console.log("task updatedd successfully",updateTask)
             return res.status(200).json({
+                success: true,
                 message:"Task updated successfully",
                 task:updatedTask
             })
@@ -105,7 +111,10 @@ export const deleteTask = async(req,res)=>{
         }
         await task.deleteOne();
         console.log('task deleted successfully',task)
-        return res.status(200).json({message:"task deleted successfully"});
+        return res.status(200).json({
+            success: true,
+            message:"task deleted successfully"
+        });
     }catch(err){
 
     }
